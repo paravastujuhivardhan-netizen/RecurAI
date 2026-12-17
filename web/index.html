@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RecurAI · Engineering memory</title>
+<link rel="stylesheet" href="/style.css"><script src="/app.js" defer></script>
+</head><body>
+<header><div class="bar">
+<div class="brand"><svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#0a715e"/><g stroke="white" fill="none" stroke-width="2.5" transform="rotate(-35 20 20)"><rect x="5" y="14" width="19" height="12" rx="6"/><rect x="16" y="14" width="19" height="12" rx="6"/></g></svg>RecurAI</div>
+<span class="mode" id="mode">Connecting…</span></div></header>
+<main>
+<div class="intro"><div><span class="eyebrow">Engineering memory</span>
+<h1>Have we fixed this before?</h1>
+<p>Compare a customer report with past fixes and reviewer corrections.</p></div>
+<a class="outline" href="https://recurai-hackathon.vercel.app/#/demo" rel="noopener noreferrer" target="_blank">Original demo ↗</a></div>
+<div class="columns">
+<div>
+<section><h2>New report</h2><p class="hint" id="privacy">Use fictional data only.</p>
+<form id="form">
+<div id="examples" class="choices" aria-label="Example reports"></div>
+<label for="report">Customer feedback</label>
+<textarea id="report" name="report" maxlength="1600" rows="4" required minlength="6"></textarea>
+<div class="grid">
+<label>Platform<select name="platform" id="platform"><option>Android</option><option>iOS</option><option>Web</option></select></label>
+<label>Build<input name="build" id="build" value="2.5" maxlength="18" placeholder="Unknown"></label>
+<label>Account<select id="account" name="account"><option value="signed in">Signed in</option><option value="guest">Guest</option><option value="unknown">Unknown</option></select></label>
+<label>Minutes away<input type="number" id="minutes" name="minutes" min="0" max="10080" value="1" placeholder="Unknown"></label></div>
+<label class="check" id="reflectBox" hidden><input type="checkbox" id="reflect">Ask Hindsight for an extra reproduction step</label>
+<button class="primary" type="submit">Investigate report <span>→</span></button>
+</form></section>
+<section class="guide"><h2>Build the memory</h2><ol>
+<li>Investigate the report on a fresh bank.</li>
+<li>Save three past incidents and investigate again.</li>
+<li>Try a 45-minute guest cart. Save the policy and compare the next decision.</li></ol>
+<div class="actions"><button id="seed" class="outline">Save incidents</button><button class="outline" id="policy">Save guest policy</button></div>
+</section>
+</div>
+<div>
+<div id="status" role="status" aria-live="polite">Ready for a report.</div>
+<section class="review">
+<div class="line"><h2>Engineering review</h2><span id="count" class="tag">0 facts</span></div>
+<p class="eyebrow">Without history</p><p id="baseline">Ask for the reproduction steps and compare the build against the issue history.</p>
+<div class="comparison"><span class="eyebrow">With retrieved evidence</span><h3 id="decision">Waiting for a report</h3><p id="next">Choose a sample or enter a description. The agent will look for relevant history.</p></div>
+<div id="issue" hidden><h3 id="title"></h3>
+<dl><dt>Failed attempt</dt><dd id="failed"></dd><dt id="release"></dt><dd id="fix"></dd></dl>
+<p id="suggestion" hidden></p>
+<form id="noteForm"><label for="note">Add a reviewer note</label>
+<textarea id="note" rows="2" maxlength="650" minlength="5" placeholder="Record what the next engineer should check." required></textarea>
+<button class="outline">Save review to memory</button></form>
+</div>
+</section>
+<section><h2>Evidence trail</h2><p class="hint">Only records returned by the active store appear here.</p>
+<div id="facts"></div><details id="audit" hidden><summary>View recall query</summary><p id="query"></p></details></section>
+</div></div>
+<footer>RecurAI · Local review edition &nbsp; / &nbsp; An engineer decides whether to reopen an issue.</footer>
+</main></body></html>
