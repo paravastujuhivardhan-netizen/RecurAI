@@ -1,0 +1,9 @@
+.env*
+.local/
+*.sqlite*
+*.db
+.venv/
+__pycache__/
+*.pyc
+preview/
+.DS_Store
